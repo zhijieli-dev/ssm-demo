@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.OrderMapper">
+
+    <resultMap id="orderWithUser" type="com.example.dto.response.OrderResponseDTO">
+        <id column="order_id" property="orderId"/>
+        <result column="order_number" property="orderNumber"/>
+        <result column="order_price" property="orderPrice"/>
+        <result column="user_id" property="orderUserId"/>
+        <association property="user" javaType="com.example.bean.User">
+            <id column="user_id" property="userId"/>
+            <result column="user_name" property="userName"/>
+            <result column="user_age" property="userAge"/>
+        </association>
+    </resultMap>
+
+    <insert id="addOrder" useGeneratedKeys="true" keyProperty="orderId">
+        INSERT INTO t_order(order_number, order_price, user_id) VALUE(
+            #{orderNumber}, #{orderPrice}, #{orderUserId}
+        )
+    </insert>
+
+    <delete id="deleteOrderByIdAndTableName">
+        DELETE FROM ${table}
+        WHERE order_id = #{id}
+    </delete>
+
+    <select id="getOrderById" resultMap="orderWithUser">
+        SELECT * FROM t_order o
+        LEFT JOIN t_user u ON o.user_id = u.user_id
+        WHERE o.order_id = #{id}
+    </select>
+
+    <select id="getAllOrder" resultMap="orderWithUser">
+        SELECT * FROM t_order o
+        LEFT JOIN t_user u ON o.user_id = u.user_id
+    </select>
+
+    <select id="getOrderByIdOrAllOrder" resultMap="orderWithUser">
+        SELECT * FROM t_order o
+        LEFT JOIN t_user u ON o.user_id = u.user_id
+        <where>
+            <if test="id != null">
+                o.order_id = #{id}
+            </if>
+        </where>
+    </select>
+
+    <select id="getOrderByListId" resultMap="orderWithUser">
+        SELECT * FROM t_order o
+        LEFT JOIN t_user u ON o.user_id = u.user_id
+        WHERE o.order_id IN
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+
+</mapper>

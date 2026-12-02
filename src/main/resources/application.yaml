@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: ssm-demo
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/ssm_db
+    username: root
+    password: 123.com
