@@ -2,6 +2,8 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.mapper.UserMapper">
 
+    <cache/>
+
     <resultMap id="userWithOrders" type="com.example.dto.response.UserResponseDTO">
         <id column="user_id" property="userId"/>
         <result column="user_name" property="userName"/>

@@ -9,6 +9,7 @@ Progetto didattico realizzato per mettere in pratica concetti di sviluppo backen
 - Mapper MyBatis XML con query SQL dinamiche
 - Mapping di oggetti associati con `association` e `collection`
 - Paginazione con PageHelper
+- Cache di secondo livello MyBatis per utenti e ordini
 - Validazione delle richieste con Jakarta Bean Validation
 - Gestione globale delle eccezioni con `@RestControllerAdvice`
 - Logging tramite aspect con Spring AOP
